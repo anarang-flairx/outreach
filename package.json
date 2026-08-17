@@ -1,0 +1,20 @@
+{
+  "name": "aj-outreach",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Drafts FlairX outreach emails in Gmail so different formats can be compared before a human sends them.",
+  "type": "module",
+  "scripts": {
+    "gmail:auth": "node scripts/gmail-auth.js",
+    "drafts": "node scripts/draft-emails.js",
+    "drafts:report": "node scripts/draft-report.js",
+    "check": "node --check src/gmail/oauth.js && node --check src/gmail/mime.js && node --check src/gmail/client.js && node --check src/gmail/templates.js && node --check src/gmail/recipients.js && node --check src/gmail/experiments.js && node --check src/gmail/campaign.js && node --check src/gmail/env-file.js && node --check scripts/gmail-auth.js && node --check scripts/draft-emails.js && node --check scripts/draft-report.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+.env
+.email-drafts.json
+.email-drafts.json.tmp
+# Real contact lists stay out of Git; only the example file is tracked.
+templates/contacts.csv
+templates/contacts.json
+contacts*.csv
+contacts*.json
+npm-debug.log*
+.DS_Store
