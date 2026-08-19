@@ -47,6 +47,26 @@ export function htmlToPlainText(html) {
     .replace(/<head[\s\S]*?<\/head>/gi, "")
     .replace(/<style[\s\S]*?<\/style>/gi, "")
     .replace(/<script[\s\S]*?<\/script>/gi, "")
+    // Keep the destination of every link. The tag strip below would otherwise
+    // leave a plain-text reader with the label and no way to reach the URL.
+    .replace(
+      /<a\b[^>]*\bhref=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi,
+      (_match, href, label) => {
+        const text = label.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+        const bare = href.replace(/^https?:\/\//i, "").replace(/\/$/, "");
+        if (!text) return href;
+        // A link whose label already is the URL reads worse as "url (url)".
+        if (text.toLowerCase() === bare.toLowerCase()) return href;
+        if (text.toLowerCase() === href.toLowerCase()) return href;
+        return `${text} (${href})`;
+      },
+    )
+    // Number the items of an ordered list before the generic <li> rule below
+    // turns every item into a dash and loses the sequence.
+    .replace(/<ol\b[^>]*>([\s\S]*?)<\/ol>/gi, (_match, items) => {
+      let position = 0;
+      return `<ol>${items.replace(/<li\b[^>]*>/gi, () => `${(position += 1)}. `)}</ol>`;
+    })
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<\/li>\s*/gi, "\n")
     .replace(/<\/(p|div|tr|ul|ol|h[1-6])>/gi, "\n\n")

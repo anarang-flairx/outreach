@@ -1,0 +1,3 @@
+email,first_name,last_name,company,segment,pain,reason,outcome,proof,benefit_one,benefit_two,benefit_three,open_roles,recruiters
+jordan@example.com,Jordan,Reyes,Northwind,ops teams,manual handoffs between tools,you just opened a second ops hub,cut handoff time in half,A 40-person ops team went from 6 hours a week to under 2,Removes manual handoffs,Keeps status visible without meetings,Runs inside Slack,23,3
+sam@example.org,Sam,Okafor,Brightline,product teams,chasing action items after meetings,your team ships weekly and tracks it by hand,turn meetings into tracked work automatically,One product team closed 3x more follow-ups per sprint,Turns meetings into tracked tasks,Assigns owners automatically,Works with your existing notes tool,11,2

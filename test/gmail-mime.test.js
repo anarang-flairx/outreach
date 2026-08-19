@@ -101,6 +101,24 @@ test("renders list items one per line without blank lines between them", () => {
   assert.equal(plain, "Intro:\n\n- One\n- Two\n- Three\n\nOutro");
 });
 
+test("keeps link URLs when deriving plain text", () => {
+  const plain = htmlToPlainText(
+    '<p>See the <a href="https://ex.com/a?x=1&amp;y=2" style="color:blue">Avatar Demo</a>.</p>' +
+      '<p><a href="https://www.flairx.ai">www.flairx.ai</a></p>',
+  );
+  assert.equal(
+    plain,
+    "See the Avatar Demo (https://ex.com/a?x=1&y=2).\n\nhttps://www.flairx.ai",
+  );
+});
+
+test("numbers ordered list items and dashes unordered ones", () => {
+  const plain = htmlToPlainText(
+    "<ol><li>First</li><li>Second</li></ol><ul><li>Bullet</li></ul>",
+  );
+  assert.equal(plain, "1. First\n2. Second\n\n- Bullet");
+});
+
 test("strips scripts and styles when deriving plain text", () => {
   const plain = htmlToPlainText(
     "<style>p{color:red}</style><p>Hello</p><script>alert(1)</script><p>World</p>",
