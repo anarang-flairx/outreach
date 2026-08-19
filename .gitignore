@@ -7,5 +7,7 @@ templates/contacts.csv
 templates/contacts.json
 contacts*.csv
 contacts*.json
+!templates/contacts.example.csv
 npm-debug.log*
 .DS_Store
+.preview-tmp.html
